@@ -1,0 +1,121 @@
+/* styles.css */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* Hide native scroll */
+}
+
+
+
+#starry-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Prevent interaction */
+  z-index: 0; /* Behind other content */
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0;
+  animation: twinkle infinite;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+#rotating-earth{
+  z-index: 2
+}
+
+
+.earth{
+  height: 120px;
+  width: 120px;
+  transform-origin: center;
+  border-radius: 50%;
+  background: url("https://cdn.glitch.global/f0e80f4f-ce65-44ec-b509-64e36057b628/world-map-with-simple-modern-cartoon-line-art-design-free-vector.png?v=1732705995388");
+  background-size: 240px;
+  position: absolute;
+  x: 200;
+  y: 200;
+  animation: spin 1000s infinite linear;
+}
+@keyframes spin {
+  0%{
+    background-position-x: 0;
+  }
+  100%{
+    background-position-x: 240px;
+  }
+}
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: black;
+}
+
+.orbit {
+  stroke: #cccccc;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation-timing-function: linear;
+}
+
+#secondSatellite {
+  transform-origin: 250px 250px;
+}
+
+#minuteSatellite {
+  transform-origin: 250px 250px;
+}
+
+#hourMoon {
+  transform-origin: 250px 250px;
+}
+
+.scroll-container {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll; /* Enable scrolling within this container */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  pointer-events: auto;
+}
+.scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Edge */
+}
+
+.scroll-content {
+  height: 3000px; /* Simulate scrollable content */
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
